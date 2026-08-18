@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuqta ATM · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="kiosk">
+  <div class="kiosk-brand">
+    <span class="name">NUQTA BANK</span>
+    <span class="tag">ATM · SELF SERVICE</span>
+  </div>
+
+  <div class="kiosk-body">
+    <div class="side-buttons" id="sideLeft"></div>
+
+    <div class="screen">
+      <div class="screen-title"><span class="dot"></span> <span id="screenTitleText">ATM Menu</span></div>
+
+      <!-- MENU VIEW -->
+      <div id="view-menu">
+        <div class="dash-header">
+          <div class="who">Welcome, <strong id="custName"></strong></div>
+          <button class="ghost-btn" id="logoutBtn" style="padding:6px 12px;">Eject Card</button>
+        </div>
+
+        <div class="account-switch" id="accountSwitch"></div>
+
+        <div class="balance-card">
+          <div class="label">Active Account Balance</div>
+          <div class="amount" id="activeBalance">Rs. 0</div>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-row"><span class="n">1</span><button data-action="balance">Check Balance</button></div>
+          <div class="menu-row"><span class="n">2</span><button data-action="deposit">Deposit</button></div>
+          <div class="menu-row"><span class="n">3</span><button data-action="withdraw">Withdraw</button></div>
+          <div class="menu-row"><span class="n">4</span><button data-action="transfer">Transfer Money</button></div>
+          <div class="menu-row"><span class="n">5</span><button data-action="pin">Change PIN</button></div>
+          <div class="menu-row"><span class="n">6</span><button data-action="statement">Mini Statement</button></div>
+          <div class="menu-row"><span class="n">7</span><button data-action="switch">Switch Account</button></div>
+          <div class="menu-row"><span class="n">8</span><button data-action="exit">Exit</button></div>
+        </div>
+      </div>
+
+      <!-- OPERATION VIEW (forms / results render here) -->
+      <div id="view-op" class="op-panel hidden"></div>
+    </div>
+
+    <div class="side-buttons" id="sideRight"></div>
+  </div>
+
+  <div class="kiosk-footer">Nuqta Bank &middot; ATM System &middot; Demo Build</div>
+</div>
+
+<div id="toastHost"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

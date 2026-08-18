@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuqta ATM · Open an Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="kiosk">
+  <div class="kiosk-brand">
+    <span class="name">NUQTA BANK</span>
+    <span class="tag">OPEN NEW ACCOUNT</span>
+  </div>
+
+  <div class="kiosk-body">
+    <div class="side-buttons"></div>
+
+    <div class="screen">
+      <div class="screen-title"><span class="dot"></span> New Account</div>
+
+      <div class="screen-form" id="regForm">
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Kashaf Khan" />
+        </div>
+
+        <div class="field">
+          <label for="regContact">Phone / Email</label>
+          <input type="text" id="regContact" placeholder="e.g. kashaf@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="regType">Account Type</label>
+          <select id="regType" style="width:100%; background:#0d1210; border:1px solid #23281f; border-radius:6px; padding:12px 14px; color:var(--amber); font-family:var(--font-display); font-size:14px;">
+            <option value="savings">Savings (min. opening balance Rs. 5,000)</option>
+            <option value="current">Current (no minimum)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="regBalance">Opening Balance (Rs.)</label>
+          <input type="number" id="regBalance" placeholder="e.g. 10000" />
+        </div>
+
+        <div class="field">
+          <label for="regCardNumber">Choose Your Card Number</label>
+          <input type="text" id="regCardNumber" placeholder="e.g. MYCARD-01" />
+        </div>
+
+        <div class="field">
+          <label for="regPin">Choose a 4-digit PIN</label>
+          <input type="password" maxlength="4" id="regPin" placeholder="e.g. 7890" />
+        </div>
+
+        <div class="error-line" id="regError"></div>
+        <div class="success-line" id="regSuccess"></div>
+
+        <button class="primary-btn" id="regSubmit">Open Account</button>
+        <button class="ghost-btn" onclick="window.location.href='index.html'">Back to Login</button>
+      </div>
+    </div>
+
+    <div class="side-buttons"></div>
+  </div>
+
+  <div class="kiosk-footer">Nuqta Bank &middot; ATM System &middot; Demo Build</div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

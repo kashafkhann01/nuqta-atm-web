@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuqta ATM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="kiosk">
+  <div class="kiosk-brand">
+    <span class="name">NUQTA BANK</span>
+    <span class="tag">ATM · SELF SERVICE</span>
+  </div>
+
+  <div class="kiosk-body">
+    <div class="side-buttons"></div>
+
+    <div class="screen">
+      <div class="screen-title"><span class="dot"></span> <span id="screenTitleText">Insert Card</span></div>
+
+      <!-- STEP 1: insert card -->
+      <div class="card-slot-wrap" id="step-insert">
+        <div class="card-slot"></div>
+        <div class="card-graphic" id="cardGraphic">
+          <div class="chip"></div>
+          <div class="stripe"></div>
+          <div class="num" id="cardNumOnGraphic">•••• ••••</div>
+        </div>
+        <p class="screen-hint">Enter your card number below, then tap Insert Card.</p>
+
+        <div class="field" style="width:100%; max-width:280px;">
+          <label for="cardNumberInput">Card Number</label>
+          <input type="text" id="cardNumberInput" placeholder="CARD-0001" autocomplete="off" />
+        </div>
+        <button class="primary-btn" id="insertBtn" style="width:100%; max-width:280px;">Insert Card</button>
+        <div class="error-line" id="insertError"></div>
+        <button class="ghost-btn" onclick="window.location.href='register.html'" style="width:100%; max-width:280px;">New Customer? Open an Account</button>
+      </div>
+
+      <!-- STEP 2: PIN entry -->
+      <div class="screen-form hidden" id="step-pin">
+        <p class="screen-hint" style="margin:0 0 6px;">Card <strong id="cardNumberLabel" style="color:var(--amber)"></strong> — Enter your 4-digit PIN</p>
+
+        <div class="pin-dots" id="pinDots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button data-key="clear">Clear</button><button data-key="0">0</button><button data-key="back">⌫</button>
+        </div>
+
+        <button class="primary-btn" id="submitPinBtn">Enter</button>
+        <div class="error-line" id="pinError"></div>
+        <div class="attempts-note" id="attemptsNote"></div>
+        <button class="ghost-btn" id="cancelBtn">Cancel / Eject Card</button>
+      </div>
+    </div>
+
+    <div class="side-buttons"></div>
+  </div>
+
+  <div class="kiosk-footer">Nuqta Bank &middot; ATM System &middot; Demo Build</div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
